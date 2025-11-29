@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+% Compact section formatting
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+
+% Bullet list spacing
+\setlist[itemize]{noitemsep,topsep=2pt,leftmargin=1.5em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\pagestyle{empty}
+
+%========================
+% Header
+%========================
+
+{\LARGE \textbf{UMESH ADHIKARI}}\\[4pt]
+Markham, ON \textbullet{} Toronto, ON\\
+Email: \href{mailto:your.email@example.com}{your.email@example.com}\\
+GitHub: \href{https://github.com/umesh-pravyom}{github.com/umesh-pravyom}\\[6pt]
+
+%========================
+% Summary
+%========================
+
+\section*{Summary}
+
+Systems-level engineer focused on security, confidential computing, Rust/C++ systems software, and cross-layer prototyping. Built working prototypes that model firmware--OS--runtime security flows, including attestation, telemetry, kernel-style instrumentation, forensic logging, and virtualization-inspired designs. Strong ability to convert complex security ideas into running code, with clean interfaces and reproducible CLI tools used for validation.
+
+%========================
+% Core Strengths
+%========================
+
+\section*{Core Strengths}
+
+\begin{itemize}
+  \item \textbf{Systems Programming:} Rust, C, C++
+  \item \textbf{Security:} Confidential computing concepts, attestation, hash-chains, integrity enforcement
+  \item \textbf{Architecture:} x86-64 fundamentals, virtualization flows, firmware/OS interfaces
+  \item \textbf{Tools:} Linux, QEMU/KVM, Git, Cargo, perf, low-level tracing
+  \item \textbf{Prototyping:} Kernel-like modules, drivers, telemetry hooks, debugging tooling
+\end{itemize}
+
+%========================
+% Technical Experience
+%========================
+
+\section*{Technical Experience}
+
+\subsection*{Systems Security Engineer --- Independent R\&D \hfill 2023--Present}
+
+\textbf{confsec-lab (Full Confidential Computing Prototype)}\\
+Designed and implemented an end-to-end system inspired by SEV-SNP and TEE attestation flows.
+
+\begin{itemize}
+  \item \textbf{Forensic Hash Chain:}
+    Implemented a deterministic hash chain that commits to every execution event, producing a root comparable to secure firmware logs.
+  \item \textbf{Attestation Pipeline:}
+    Built a TEE-style host/guest attestation stub in Rust, binding:
+    session ID, SMID-like identifier, guest OS hash, and forensic root.
+    Produced a verifiable report and a verifier tool that recomputes integrity.
+  \item \textbf{Telemetry \& Micro-Transitions:}
+    Added syscall sampling, execution counters, patch logs, and runtime measurements --- similar to lightweight kernel instrumentation.
+  \item \textbf{RouteTree Graph Engine:}
+    Modeled secure transitions as a graph of microstates with per-edge commitments; includes branching, policy evaluation, and route exploration tools.
+  \item \textbf{Verifier Tooling:}
+    Wrote a Rust verifier that replays hash chains, validates SMID and guest measurements, applies syscall-limit policies, and prints a full integrity report.
+  \item \textbf{CLI Utilities:}
+    Implemented \texttt{host\_demo}, \texttt{verifier\_demo}, and \texttt{route\_explorer} for deterministic testing, validation, and debugging of proof-of-concept security features.
+\end{itemize}
+
+\textbf{SIMB --- Secure Internal Mesh Backbone (Architecture \& Implementation)}\\
+Proposed a lightweight extension to confidential computing platforms by treating CPU internals as a secure transition graph.
+
+\begin{itemize}
+  \item Designed the concept of a \textbf{SIMB Root} committing to PSP/firmware measurements, SMID arena, microstate transitions, telemetry, and guest forensic root.
+  \item Created a hardware-ready specification mapping SIMB into PSP, SMU, microcode, VMM, and SEV-style attestation reports.
+  \item Implemented a working software surrogate inside confsec-lab:
+    SMID derivation, SMID arena stubs, virtual graph edges, and per-step transition sealing.
+  \item Packaged the architecture as a 2--3 page technical brief with direct references into working Rust code.
+\end{itemize}
+
+\textbf{ASI Runtime Prototype (Rust)}\\
+Implemented a compact ML-style runtime used for external stimulus $\rightarrow$ internal state transitions.
+
+\begin{itemize}
+  \item Built a small MLP and bandit-based reinforcement loop with runtime patching and introspection.
+  \item Supported controlled mutation and event-linked state updates with clear, inspectable execution paths.
+  \item Focused on low-level, debuggable behaviour rather than opaque high-level ML frameworks.
+\end{itemize}
+
+%========================
+% Technical Project Highlights
+%========================
+
+\section*{Technical Project Highlights}
+
+\begin{itemize}
+  \item Implemented $>$30 CLI binaries for secure execution, auditing, and microstate tracing.
+  \item Built a reproducible test environment validating attestation and hash-chain correctness.
+  \item Wrote internal documentation and architecture briefs (SIMB architecture, threat model, SEV integration plan) aligned with the running code.
+  \item Strong hands-on Linux debugging, tracing, and low-level runtime analysis.
+\end{itemize}
+
+%========================
+% Education
+%========================
+
+\section*{Education}
+
+\textbf{Independent Systems \& Security Engineering Track}\\
+Self-directed study focused on computer architecture, OS internals, Rust systems programming, and confidential computing concepts.\\
+(Common phrasing used by self-taught systems engineers; reads cleanly to HR and engineering.)
+
+%========================
+% GitHub
+%========================
+
+\section*{GitHub}
+
+\textbf{github.com/umesh-pravyom}
+
+\begin{itemize}
+  \item \textbf{confsec-lab:} Full confidential-computing prototype with forensic logging, TEE-style attestation stubs, route exploration, and verifiers.
+  \item \textbf{SIMB documents:} SIMB architecture and AMD-oriented hiring brief.
+  \item \textbf{ASI runtime modules:} Compact Rust runtime for stateful ML-style experiments.
+\end{itemize}
+
+%========================
+% Additional
+%========================
+
+\section*{Additional}
+
+\begin{itemize}
+  \item Eligible to work in Canada.
+  \item Comfortable collaborating with firmware, OS, and runtime teams.
+  \item Strong interest in secure firmware, SEV-SNP style designs, and next-generation attestation mechanisms.
+\end{itemize}
+
+\end{document}

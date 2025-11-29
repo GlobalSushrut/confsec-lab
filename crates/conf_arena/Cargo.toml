@@ -1,0 +1,8 @@
+[package]
+name = "conf_arena"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+conf_core = { path = "../conf_core" }
+rand = "0.8"

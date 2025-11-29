@@ -1,0 +1,11 @@
+[package]
+name = "conf_core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+conf_patch = { path = "../conf_patch" }
+conf_forensic = { path = "../conf_forensic" }

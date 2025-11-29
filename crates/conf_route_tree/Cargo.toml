@@ -1,0 +1,9 @@
+[package]
+name = "conf_route_tree"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+conf_core = { path = "../conf_core" }
+conf_patch = { path = "../conf_patch" }
+serde = { version = "1", features = ["derive"] }

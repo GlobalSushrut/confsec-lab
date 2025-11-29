@@ -1,0 +1,5 @@
+target/
+**/*.log
+**/*.json
+*.swp
+.DS_Store

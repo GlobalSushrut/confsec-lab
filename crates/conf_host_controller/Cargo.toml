@@ -1,0 +1,16 @@
+[package]
+name = "conf_host_controller"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+conf_core = { path = "../conf_core" }
+conf_guest_runtime = { path = "../conf_guest_runtime" }
+conf_arena = { path = "../conf_arena" }
+rand = "0.8"
+hex = "0.4"
+conf_sev_stub = { path = "../conf_sev_stub" }
+clap = { version = "4", features = ["derive"] }
+conf_route_tree = { path = "../conf_route_tree" }
+conf_forensic = { path = "../conf_forensic" }
+serde_json = "1"

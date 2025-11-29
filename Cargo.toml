@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "crates/conf_core",
+    "crates/conf_patch",
+    "crates/conf_forensic",
+    "crates/conf_arena",
+    "crates/conf_guest_runtime",
+    "crates/conf_host_controller",
+    "crates/conf_kmod_stub",
+    "crates/conf_sev_stub",
+    "crates/conf_route_tree",
+]
+resolver = "2"
